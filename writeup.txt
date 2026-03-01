@@ -1,0 +1,73 @@
+Writeup 
+
+To begin the assignment, I created my virtual environment and imported all the necessary packages. Then I read in the 2025_salaries.csv and nba_2025.txt datasets and 
+merged them using the pandas package. These datasets include NBA player salaries and many stats such as blocks, steals, and points. Once I merged the datasets, I dropped
+rows that had missing values for the features I chose to look at. These features included points, steals, and salary. My ultimate goal was to determine what players to pickup
+that are good and don't have a super high salary. For the salary dataset I had to drop the dollar sign and comma in the number to convert it to a float for easier calculation.
+I also dropped all the duplicates in the dataset to clean the data. Next, I scaled the data because the values were drastically different between salaries, points, and steals. 
+I did this because the calculations won't give the desired answer if the numbers are not scaled correctly. It will also skew the graph when the data points are plotted and make 
+it difficult to visualize. I chose my first k value as 4 because I felt that 4 clusters would give me a good look at a group that is best, worst, and next best as well as another group 
+if needed. From there, I started the kmeans process and fit the model to the scaled data. This process assigns data points to clusters based off of the features and predicts where they
+would go. Here is an example of how the data looked in a table:
+
+	Player	2025-26	PTS	STL	cluster
+0	Garrison Mathews	131970	78.0	6.0	2
+2	Mac McClung	164060	23.0	5.0	2
+5	Monte Morris	321184	18.0	1.0	2
+6	E.J. Liddell	706898	22.0	1.0	2
+7	James Wiseman	1000000	13.0	0.0	2
+8	Olivier-Maxence Prosper	1002360	185.0	8.0	2
+9	Kam Jones	1272870	55.0	4.0	2
+10	Mohamed Diawara	1272870	123.0	11.0	2
+11	Tyrese Proctor	1272870	191.0	15.0	2
+12	Will Richard	1272870	323.0	57.0	0
+13	Adou Thiero	1272870	25.0	5.0	2
+14	Micah Peavy	1272870	200.0	31.0	2
+15	Noah Penda	1272870	184.0	21.0	2
+16	Johni Broome	1272870	10.0	3.0	2
+17	Maxime Raynaud	1272870	472.0	24.0	2
+18	Rasheer Fleming	1272870	77.0	6.0	2
+19	Chaz Lanier	1372870	62.0	5.0	2
+20	Pelle Larsson	1955377	461.0	29.0	0
+21	Adem Bona	1955377	188.0	17.0	2
+22	Jamison Battle	1955377	120.0	5.0	2
+
+
+After that, I plotted a visualization of the points vs steals with salary as the color. This shows the spread between the points,
+showing the best players that have high steals and points as well as the worst with low steals and blocks. These data points were color
+coordinated by salary to highlight the target players with low salary and high steals and points. I then evaluated the quality of the 
+clustering using total variance explained by finding the spacial difference between clusters and how much of the variance is explained by the clustering.
+Then I calculated the average silloheutte score. A score closer to one means the model performs well and a score closer to zero means it
+is performing not as well. This means that my model performed adequately for my purposes but could be better. I then used the elbow method
+to determine the optimal k value for the model. I stored the inertia values in a list and tested k for values 1 through 9. This trains the
+model and I use the range of k and list of inertias to plot an elbow graph where the bend is like an "elbow", showing where the optimal 
+k value is. A silloheutte score is how close a point is to its own cluster and i print these scores for k values 1 through 9 and plot them to
+view a similar optimal choice for k. I then chose the optimal k value and retrained the model using it, repeating everything. My plot 
+for the k value ended up looking the same because of the salary being the color and I'm not sure if that is correct or not. Lastly, I 
+chose the 5 best, worst, and second best players by creating a score by taking points + steals over salary, showing the value of a player.
+I then sorted through the players by choosing the correlating value scores for the 3 categories. This gave me:
+
+Best Players
+               Player  2025-26    PTS   STL  value_score
+0    Garrison Mathews   131970   78.0   6.0     0.000637
+17     Maxime Raynaud  1272870  472.0  24.0     0.000390
+97  Russell Westbrook  2296274  796.0  68.0     0.000376
+65     Toumani Camara  2221677  734.0  56.0     0.000356
+91   Collin Gillespie  2296274  718.0  75.0     0.000345
+
+Second Best Players
+               Player  2025-26     PTS   STL  value_score
+77   Tim Hardaway Jr.  2296274   763.0  28.0     0.000344
+31       Jaylen Wells  1955377   629.0  41.0     0.000343
+12       Will Richard  1272870   323.0  57.0     0.000299
+192    Keyonte George  4278960  1141.0  52.0     0.000279
+68   Brandon Williams  2270735   582.0  48.0     0.000277
+
+Worst Players
+             Player   2025-26   PTS  STL   value_score
+38     N'Faly Dante   2048494   3.0  2.0  2.440817e-06
+474     Jalen Green  33584499  78.0  3.0  2.411827e-06
+521    Bradley Beal  59020270  49.0  3.0  8.810532e-07
+368  Brandon Clarke  12500000   8.0  2.0  8.000000e-07
+222    Noa Essengue   5429520   0.0  1.0  1.841783e-07
+
